@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pro-Growth Flashcards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header__content">
+      <h1 class="header__title">Pro-Growth Flashcards</h1>
+      <div class="header__actions" style="display: none;">
+        <button id="help-btn" class="btn btn--icon">
+          <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <circle cx="12" cy="17" r="1"></circle>
+          </svg>
+          Help
+        </button>
+        <button id="reset-btn" class="btn btn--icon">
+          <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14,2 14,8 20,8"></polyline>
+          </svg>
+          New File
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Import Section -->
+    <section id="import-section" class="section">
+      <div class="section__header">
+        <svg class="icon icon--large icon--upload" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7,10 12,15 17,10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <div>
+          <h2 class="section__title">Import Flashcards</h2>
+          <p class="section__description">Upload a CSV or JSON file to get started. One-time setup for all your flashcards.</p>
+        </div>
+      </div>
+
+      <div class="import__container">
+        <input type="file" id="file-input" class="import__input" accept=".csv,.json">
+        <label for="file-input" class="import__label">
+          <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7,10 12,15 17,10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Choose File
+        </label>
+        <button id="import-btn" class="btn btn--primary" disabled>
+          Import Flashcards
+        </button>
+        <button id="show-sample-btn" class="btn btn--secondary">
+          Sample Formats
+        </button>
+      </div>
+
+      <div id="import-status" class="status"></div>
+    </section>
+
+    <!-- Controls Section -->
+    <section id="controls-section" class="section" style="display: none;">
+      <div class="controls">
+        <div class="control-group">
+          <label for="category-filter" class="control-group__label">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="22,3 2,3 10,12.46 10,19 14,21 14,12.46"></polygon>
+            </svg>
+            Filter by Category
+          </label>
+          <select id="category-filter" class="control-group__select">
+            <option value="">All Categories</option>
+          </select>
+        </div>
+        
+        <div class="control-group timer-group">
+          <label class="control-group__label">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12,6 12,12 16,14"></polyline>
+            </svg>
+            Study Timer
+          </label>
+          <div id="timer-display" class="timer-display">00:00</div>
+          <div class="timer-controls">
+            <button id="timer-start" class="btn btn--small">Start</button>
+            <button id="timer-pause" class="btn btn--small" disabled>Pause</button>
+            <button id="timer-reset" class="btn btn--small">Reset</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Session Progress Bar -->
+    <div class="progress-bar" style="display: none;">
+      <div id="progress-fill" class="progress-bar__fill"></div>
+      <div id="progress-text" class="progress-bar__text">0 / 0</div>
+    </div>
+
+    <!-- Flashcard Section -->
+    <section id="flashcard-section" class="section" style="display: none;">
+      <div class="flashcard-container">
+        <div id="flashcard" class="flashcard" tabindex="0" role="button">
+          <div class="flashcard__content">
+            <div id="flashcard-question" class="flashcard__question"></div>
+            <div id="flashcard-answer" class="flashcard__answer" style="display: none;"></div>
+            <div id="flashcard-category" class="flashcard__category">
+              <span id="flashcard-category-text"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="flashcard-actions" class="flashcard-actions" style="display: none;">
+        <button id="easy-btn" class="btn btn--easy">Easy</button>
+        <button id="difficult-btn" class="btn btn--difficult">Difficult</button>
+      </div>
+
+      <div id="no-cards" class="no-cards" style="display: none;">
+        <svg class="icon icon--large" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="9,12 12,15 15,9"></polyline>
+        </svg>
+        <h3>All done for today!</h3>
+        <p>Great work! Come back tomorrow for more flashcards.</p>
+      </div>
+    </section>
+
+    <!-- CRITICAL: Progress Summary Section - This was completely missing -->
+    <section id="progress-section" class="section" style="display: none;">
+      <div class="section__header">
+        <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="9,12 12,15 15,9"></polyline>
+        </svg>
+        <h2 class="section__title">Your Progress</h2>
+      </div>
+      
+      <!-- THIS IS THE KEY MISSING PART: Progress Stats Grid -->
+      <div id="progress-stats" class="progress-stats">
+        <div class="progress-stat">
+          <span class="progress-stat__number" id="total-cards">0</span>
+          <span class="progress-stat__label">Total Cards</span>
+        </div>
+        <div class="progress-stat">
+          <span class="progress-stat__number" id="reviewed-today">0</span>
+          <span class="progress-stat__label">Reviewed Today</span>
+        </div>
+        <div class="progress-stat">
+          <span class="progress-stat__number" id="mastered-cards">0</span>
+          <span class="progress-stat__label">Mastered</span>
+        </div>
+      </div>
+      
+      <div class="progress-actions">
+        <button id="export-progress" class="btn btn--secondary">
+          <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7,10 12,15 17,10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Export Progress
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sample Modal -->
+  <div id="sample-modal" class="modal" style="display: none;">
+    <div class="modal__content">
+      <div class="modal__header">
+        <h3>Sample File Formats</h3>
+        <button id="close-modal" class="btn btn--icon">×</button>
+      </div>
+      <div class="modal__body">
+        <div class="format-tabs">
+          <button class="format-tab format-tab--active" data-format="csv">CSV Format</button>
+          <button class="format-tab" data-format="json">JSON Format</button>
+        </div>
+
+        <div id="csv-format" class="format-content format-content--active">
+          <h4>CSV File Structure</h4>
+          <p>Create a CSV file with these column headers:</p>
+          <div class="code-block">
+            <code>question,answer,category
+"What is spaced repetition?","A learning technique that uses increasing intervals between reviews","Pedagogy"
+"How do you motivate students?","Use positive reinforcement and clear goals","Classroom Management"</code>
+          </div>
+          <button onclick="downloadSampleCSV()" class="btn btn--primary">Download Sample CSV</button>
+        </div>
+
+        <div id="json-format" class="format-content">
+          <h4>JSON File Structure</h4>
+          <div class="code-block">
+            <code>[
+  {
+    "question": "What is spaced repetition?",
+    "answer": "A learning technique that uses increasing intervals between reviews",
+    "category": "Pedagogy"
+  }
+]</code>
+          </div>
+          <button onclick="downloadSampleJSON()" class="btn btn--primary">Download Sample JSON</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading" class="loading" style="display: none;">
+    <div class="loading__spinner"></div>
+    <div class="loading__text">Processing...</div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
